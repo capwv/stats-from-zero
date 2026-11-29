@@ -1,4 +1,3 @@
-/* Curriculum part 6: p-values + confidence intervals */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(

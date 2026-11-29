@@ -1,4 +1,3 @@
-/* Curriculum part 2: median/mode + range/quartiles */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(

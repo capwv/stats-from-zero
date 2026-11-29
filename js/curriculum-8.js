@@ -1,4 +1,3 @@
-/* Curriculum part 8: capstone */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(

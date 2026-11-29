@@ -1,4 +1,3 @@
-/* Curriculum part 1: intro + mean */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(

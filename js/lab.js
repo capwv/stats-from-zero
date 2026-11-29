@@ -1,8 +1,6 @@
-/* معمل الإحصاء: كل الحسابات JavaScript خالص في المتصفح */
 (function () {
   'use strict';
 
-  /* داتا الكورس: 24 طلب من المتجر التجريبي (نفس اللي في stats_data.csv) */
   var DATA = {
     revenue: [12000,4000,1200,5000,1500,3000,2000,3000,4500,4000,2500,5000,1500,3500,3000,6000,15000,8000,3000,5500,9000,21000,4500,45000],
     units: [1,2,4,1,3,1,2,1,1,2,1,1,5,1,3,2,1,4,6,1,2,3,1,1],
@@ -12,7 +10,6 @@
 
   var lab = document.getElementById('lab');
 
-  /* ===== روابط الشريط العلوي ===== */
   document.getElementById('lab-link').onclick = function () {
     document.getElementById('hero').style.display = 'none';
     document.getElementById('lesson').style.display = 'none';
@@ -27,7 +24,6 @@
     document.querySelector('.nav-item').click();
   };
 
-  /* ===== تبويبات المعمل ===== */
   document.querySelectorAll('.lab-tab').forEach(function (tab) {
     tab.addEventListener('click', function () {
       document.querySelectorAll('.lab-tab').forEach(function (t) { t.classList.remove('active'); });
@@ -37,7 +33,6 @@
     });
   });
 
-  /* ===== دوال إحصائية ===== */
   function fmt(x) {
     if (!isFinite(x)) return ':';
     var r = Math.round(x * 100) / 100;
@@ -61,7 +56,7 @@
     });
     return (bestN <= 1 || tie) ? null : parseFloat(best);
   }
-  /* الربيعيات بطريقة pandas/NumPy الافتراضية (linear interpolation) */
+
   function quantile(a, p) {
     var s = a.slice().sort(function (x, y) { return x - y; });
     var idx = p * (s.length - 1), lo = Math.floor(idx), hi = Math.ceil(idx);
@@ -83,7 +78,6 @@
   }
   function statCard(k, v) { return '<div class="stat-card"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
 
-  /* ===== 1) حاسبة المقاييس ===== */
   var mInput = document.getElementById('m-input');
   document.getElementById('m-preset').addEventListener('change', function () {
     if (this.value) mInput.value = DATA[this.value].join(', ');
@@ -115,7 +109,6 @@
       '<p class="small">ليه فيه "مجتمع" و"عينة"؟ راجع درس التباين والانحراف المعياري: بنقسم على n لو دي كل البيانات، وعلى n-1 لو دي عينة من مجتمع أكبر.</p>';
   });
 
-  /* ===== 2) الهيستوجرام ===== */
   function drawHist(a, bins, host, labelFn) {
     var mn = Math.min.apply(null, a), mx = Math.max.apply(null, a);
     var w = (mx - mn) / bins || 1;
@@ -148,7 +141,6 @@
     out.innerHTML += '<p class="small">المتوسط = ' + fmt(m) + ' والوسيط = ' + fmt(med) + '. ' + skew + '</p>';
   });
 
-  /* ===== 3) الارتباط ===== */
   document.getElementById('c-run').addEventListener('click', function () {
     var xk = document.getElementById('c-x').value, yk = document.getElementById('c-y').value;
     var x = DATA[xk], y = DATA[yk], out = document.getElementById('c-out');
@@ -178,7 +170,6 @@
       '<p class="small">افتكر: ارتباط قوي مش معناه سببية! راجع درس "الارتباط مش سببية".</p>';
   });
 
-  /* ===== 4) محاكي العينات ===== */
   var sampleMeans = [];
   var sOut = document.getElementById('s-out');
   function renderSampling() {
@@ -217,7 +208,6 @@
     renderSampling();
   });
 
-  /* ===== 5) فترة الثقة و Z-Score ===== */
   document.getElementById('ci-run').addEventListener('click', function () {
     var m = parseFloat(document.getElementById('ci-mean').value);
     var s = parseFloat(document.getElementById('ci-sd').value);
@@ -246,7 +236,7 @@
       return;
     }
     var z = (x - m) / s;
-    /* تقريب التوزيع الطبيعي القياسي (Abramowitz-Stegun) */
+
     var t = 1 / (1 + 0.2316419 * Math.abs(z));
     var d = 0.3989423 * Math.exp(-z * z / 2);
     var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));

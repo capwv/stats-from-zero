@@ -1,4 +1,3 @@
-/* Curriculum part 3: variance/sd + distributions */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(

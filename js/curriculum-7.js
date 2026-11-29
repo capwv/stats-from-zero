@@ -1,4 +1,3 @@
-/* Curriculum part 7: traps + capstone */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(

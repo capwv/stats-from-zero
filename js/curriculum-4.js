@@ -1,4 +1,3 @@
-/* Curriculum part 4: normal distribution + sampling */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(

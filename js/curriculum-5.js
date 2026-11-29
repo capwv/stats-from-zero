@@ -1,4 +1,3 @@
-/* Curriculum part 5: correlation + hypothesis testing */
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(
