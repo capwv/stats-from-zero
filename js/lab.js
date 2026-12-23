@@ -10,16 +10,8 @@
 
   var lab = document.getElementById('lab');
 
-  document.getElementById('lab-link').onclick = function () {
-    document.getElementById('hero').style.display = 'none';
-    document.getElementById('lesson').style.display = 'none';
-    lab.hidden = false;
-  };
-  document.getElementById('home-link').onclick = function () {
-    lab.hidden = true;
-    document.getElementById('lesson').style.display = 'none';
-    document.getElementById('hero').style.display = 'block';
-  };
+  document.getElementById('lab-link').onclick = function () { location.hash = 'lab'; };
+  document.getElementById('home-link').onclick = function () { location.hash = ''; };
   document.getElementById('start-btn').onclick = function () {
     document.querySelector('.nav-item').click();
   };
