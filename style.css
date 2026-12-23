@@ -61,7 +61,7 @@ code, pre, .mono {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 12px; border-radius: 10px; cursor: pointer;
   color: var(--muted); font-weight: 600; font-size: .92rem;
-  border: 1px solid transparent; transition: .15s;
+  border: 1px solid transparent; transition: .15s; text-decoration: none;
 }
 .nav-item:hover { background: var(--panel2); color: var(--text); }
 .nav-item.active { background: var(--panel2); color: var(--text); border-color: var(--accent); }
